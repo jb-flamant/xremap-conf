@@ -1,0 +1,98 @@
+shared:
+  timeout: &timeout 500
+virtual_modifiers:
+  - KEY_COMPOSE
+modmap:
+  - name: Permanent keys
+    remap:
+      KEY_GRAVE: KEY_ESC
+      KEY_LEFTALT:
+        skip_key_event: true
+        press: { set_mode: NAV }
+        release: { set_mode: BASE }
+      KEY_LEFTSHIFT: []
+      KEY_RIGHTSHIFT: []
+    mode: [NAV, BASE, default]
+  - name: Left Home Row Mode
+    remap:
+      # Start of HomeRowMode (HRM)
+      KEY_S:
+        held: KEY_LEFTMETA
+        hold_timeout_millis: *timeout
+        alone: KEY_S
+        free_hold: true
+      KEY_D:
+        held: KEY_LEFTALT
+        hold_timeout_millis: *timeout
+        alone: KEY_D
+        free_hold: true
+      KEY_F:
+        held: KEY_LEFTCTRL
+        hold_timeout_millis: *timeout
+        alone: KEY_F
+        free_hold: true
+      KEY_G:
+        held: KEY_LEFTSHIFT
+        hold_timeout_millis: *timeout
+        alone: KEY_G
+        free_hold: true
+      # End of HomeRowMode (HRM)
+    mode: [BASE, NAV, default]
+  - name: Right Home Row Mode
+    remap:
+      # Start of HomeRowMode (HRM)
+      KEY_L:
+        held: KEY_LEFTMETA
+        hold_timeout_millis: *timeout
+        alone: KEY_L
+      KEY_K:
+        held: KEY_LEFTALT
+        hold_timeout_millis: *timeout
+        alone: KEY_K
+        free_hold: true
+      KEY_J:
+        held: KEY_LEFTCTRL
+        hold_timeout_millis: *timeout
+        alone: KEY_J
+        free_hold: true
+      KEY_H:
+        held: KEY_LEFTSHIFT
+        hold_timeout_millis: *timeout
+        alone: KEY_H
+        free_hold: true
+      # End of HomeRowMode (HRM)
+    mode: [BASE, default]
+  - name: Navigation
+    remap:
+      H: KEY_LEFT
+      J: KEY_DOWN
+      K: KEY_UP
+      L: KEY_RIGHT
+      U: KEY_PAGEUP
+      D: KEY_PAGEDOWN
+      Z:
+        launch: ["wlrctl", "pointer", "move", "-20", "0"] #Left
+      E:
+        launch: ["wlrctl", "pointer", "move", "0", "20"] #Down
+      R:
+        launch: ["wlrctl", "pointer", "move", "0", "-20"] #Up
+      T:
+        launch: ["wlrctl", "pointer", "move", "20", "0"] #Right
+    mode: NAV
+keymap:
+  - name: Navigation mode
+    remap:
+      COMPOSE-backspace: KEY_DELETE
+      # Mouse management
+      Shift-y: BTN_LEFT
+      Shift-u: BTN_MIDDLE
+      Shift-i: BTN_RIGHT
+      Shift-h:
+        launch: ["wlrctl", "pointer", "move", "-20", "0"] #Left
+      Shift-j:
+        launch: ["wlrctl", "pointer", "move", "0", "20"] #Down
+      Shift-k:
+        launch: ["wlrctl", "pointer", "move", "0", "-20"] #Up
+      Shift-l:
+        launch: ["wlrctl", "pointer", "move", "20", "0"] #Right
+    mode: [NAV]
