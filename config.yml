@@ -1,5 +1,5 @@
 shared:
-  timeout: &timeout 500
+  timeout: &timeout 150
 virtual_modifiers:
   - KEY_COMPOSE
 modmap:
@@ -16,62 +16,63 @@ modmap:
   - name: Left Home Row Mode
     remap:
       # Start of HomeRowMode (HRM)
-      KEY_S:
+      KEY_A:
         held: KEY_LEFTMETA
+        hold_timeout_millis: *timeout
+        alone: KEY_A
+        free_hold: true
+      KEY_S:
+        held: KEY_LEFTALT
         hold_timeout_millis: *timeout
         alone: KEY_S
         free_hold: true
       KEY_D:
-        held: KEY_LEFTALT
+        held: KEY_LEFTCTRL
         hold_timeout_millis: *timeout
         alone: KEY_D
         free_hold: true
       KEY_F:
-        held: KEY_LEFTCTRL
-        hold_timeout_millis: *timeout
-        alone: KEY_F
-        free_hold: true
-      KEY_G:
         held: KEY_LEFTSHIFT
         hold_timeout_millis: *timeout
-        alone: KEY_G
+        alone: KEY_F
         free_hold: true
       # End of HomeRowMode (HRM)
     mode: [BASE, NAV, default]
   - name: Right Home Row Mode
     remap:
       # Start of HomeRowMode (HRM)
-      KEY_L:
+      KEY_SEMICOLON:
         held: KEY_LEFTMETA
         hold_timeout_millis: *timeout
-        alone: KEY_L
-      KEY_K:
+        alone: KEY_SEMICOLON
+      KEY_L:
         held: KEY_LEFTALT
+        hold_timeout_millis: *timeout
+        alone: KEY_L
+        free_hold: true
+      KEY_K:
+        held: KEY_LEFTCTRL
         hold_timeout_millis: *timeout
         alone: KEY_K
         free_hold: true
       KEY_J:
-        held: KEY_LEFTCTRL
-        hold_timeout_millis: *timeout
-        alone: KEY_J
-        free_hold: true
-      KEY_H:
         held: KEY_LEFTSHIFT
         hold_timeout_millis: *timeout
-        alone: KEY_H
+        alone: KEY_J
         free_hold: true
       # End of HomeRowMode (HRM)
     mode: [BASE, default]
   - name: Navigation
     remap:
-      H: KEY_LEFT
-      J: KEY_DOWN
-      K: KEY_UP
-      L: KEY_RIGHT
-      U: KEY_PAGEUP
-      D: KEY_PAGEDOWN
+      J: KEY_LEFT
+      K: KEY_DOWN
+      L: KEY_UP
+      SEMICOLON: KEY_RIGHT
+      O: KEY_PAGEUP
+      I: KEY_PAGEDOWN
+      Q: KEY_ESC
       Z:
-        launch: ["wlrctl", "pointer", "move", "-20", "0"] #Left
+        launch: ["ydotool", "mousemove", "-20", "0"] #Left
       E:
         launch: ["wlrctl", "pointer", "move", "0", "20"] #Down
       R:
